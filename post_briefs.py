@@ -187,11 +187,11 @@ def _compact(value: str) -> str:
 def main() -> int:
     """मुख्य flow: feed वाचा → नवीन posts शोधा → Telegram + Facebook → नोंद साठवा."""
     env = os.environ
-    _compact(tg_token = env.get("TELEGRAM_BOT_TOKEN", ""))
+    tg_token = _compact(env.get("TELEGRAM_BOT_TOKEN", ""))
     # Market Brief साठी वेगळा channel असल्यास BRIEF_TELEGRAM_CHAT_ID; नसेल तर jobs चाच channel
     tg_chat = _compact(env.get("BRIEF_TELEGRAM_CHAT_ID", "")) or _compact(env.get("TELEGRAM_CHAT_ID", ""))
-    _compact(fb_page = env.get("FB_PAGE_ID", ""))
-    _compact(fb_token = env.get("FB_PAGE_TOKEN", ""))
+    fb_page = _compact(env.get("FB_PAGE_ID", ""))
+    fb_token = _compact(env.get("FB_PAGE_TOKEN", ""))
     fb_version = env.get("FB_GRAPH_VERSION", "").strip() or GRAPH_VERSION_DEFAULT
     feed_url = env.get("BRIEF_FEED_URL", "").strip() or DEFAULT_FEED_URL
     dry_run = env.get("DRY_RUN", "false").strip().lower() == "true"
