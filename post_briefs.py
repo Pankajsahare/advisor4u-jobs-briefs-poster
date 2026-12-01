@@ -179,14 +179,19 @@ def send_facebook(page_id: str, page_token: str, version: str, message: str, lin
         raise RuntimeError(f"Facebook API returned no post id: {result}")
 
 
+def _compact(value: str) -> str:
+    """Secret मधले सगळे space/नवीन ओळी काढा (token मध्ये मधेच space गेला तरी URL फुटत नाही)."""
+    return "".join(value.split())
+
+
 def main() -> int:
     """मुख्य flow: feed वाचा → नवीन posts शोधा → Telegram + Facebook → नोंद साठवा."""
     env = os.environ
-    tg_token = env.get("TELEGRAM_BOT_TOKEN", "").strip()
+    _compact(tg_token = env.get("TELEGRAM_BOT_TOKEN", ""))
     # Market Brief साठी वेगळा channel असल्यास BRIEF_TELEGRAM_CHAT_ID; नसेल तर jobs चाच channel
-    tg_chat = env.get("BRIEF_TELEGRAM_CHAT_ID", "").strip() or env.get("TELEGRAM_CHAT_ID", "").strip()
-    fb_page = env.get("FB_PAGE_ID", "").strip()
-    fb_token = env.get("FB_PAGE_TOKEN", "").strip()
+    tg_chat = _compact(env.get("BRIEF_TELEGRAM_CHAT_ID", "")) or _compact(env.get("TELEGRAM_CHAT_ID", ""))
+    _compact(fb_page = env.get("FB_PAGE_ID", ""))
+    _compact(fb_token = env.get("FB_PAGE_TOKEN", ""))
     fb_version = env.get("FB_GRAPH_VERSION", "").strip() or GRAPH_VERSION_DEFAULT
     feed_url = env.get("BRIEF_FEED_URL", "").strip() or DEFAULT_FEED_URL
     dry_run = env.get("DRY_RUN", "false").strip().lower() == "true"
