@@ -129,7 +129,7 @@ def telegram_message(post: dict[str, str]) -> str:
     if post["excerpt"]:
         parts.append(html.escape(post["excerpt"]))
     parts.append(f"👉 Read full brief: {html.escape(post['link'], quote=True)}")
-    parts.append("💬 Questions? WhatsApp us: https://wa.me/919405908605")
+    parts.append("💬 Questions? WhatsApp us: https://wa.me/917264929001")
     return "\n\n".join(parts)
 
 
